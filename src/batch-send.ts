@@ -95,7 +95,7 @@ async function prepareWechat(context: BatchContext, say: (text: string) => void)
         const work = async (): Promise<BridgeStatus> => {
           if (mediaId) {
             try { await client.getDraft(meta.accountId, mediaId); }
-            catch (error) { throw new Error(`没法确认上次的草稿（${error instanceof Error ? error.message : String(error)}）。可以点上方「公众号」，选「另建一篇草稿」`); }
+            catch (error) { throw new Error(`没法确认上次的草稿（${error instanceof Error ? error.message : String(error)}）。可以点上方「公众号」，选「另建一篇草稿」`, { cause: error }); }
           }
           const result = await publishDraft({ app, client, note, file, wechatHtml: html, meta, existingMediaId: mediaId || undefined, signal: abort.signal, cover: { ...settings.cover }, coverImage, onProgress: tell });
           let text = mediaId ? `已更新「${result.accountName}」里的原草稿。` : `已存到「${result.accountName}」的草稿箱。`;

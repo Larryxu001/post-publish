@@ -53,7 +53,7 @@ export class WechatBridgeClient {
       headers: { Authorization: `Bearer ${this.token}`, ...(init.headers ?? {}) },
       throw: false,
     });
-    let payload: unknown = null;
+    let payload: unknown;
     try { payload = response.json; } catch { payload = null; }
     if (response.status < 200 || response.status >= 300) {
       const message = payload && typeof payload === "object" && typeof (payload as { error?: unknown }).error === "string"

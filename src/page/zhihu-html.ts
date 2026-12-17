@@ -12,7 +12,7 @@ function wrapTable(table: HTMLTableElement, doc: Document): void {
 			for (const cell of Array.from(row.children)) {
 				if (cell.tagName.toLowerCase() !== 'td') continue;
 				const header = doc.createElement('th');
-				header.innerHTML = cell.innerHTML;
+				header.append(...Array.from(cell.childNodes));
 				cell.replaceWith(header);
 			}
 		}
@@ -48,7 +48,7 @@ function compact(doc: Document): void {
 	}
 	for (const wrapper of Array.from(doc.querySelectorAll('div'))) {
 		if (Array.from(wrapper.children).some(child => isBlock(child))) wrapper.replaceWith(...Array.from(wrapper.childNodes));
-		else { const paragraph = doc.createElement('p'); paragraph.innerHTML = wrapper.innerHTML; wrapper.replaceWith(paragraph); }
+		else { const paragraph = doc.createElement('p'); paragraph.append(...Array.from(wrapper.childNodes)); wrapper.replaceWith(paragraph); }
 	}
 	for (const br of Array.from(doc.querySelectorAll('p > br:last-child'))) br.remove();
 	for (const paragraph of Array.from(doc.querySelectorAll('p'))) {
@@ -70,7 +70,7 @@ export function toZhihuHtml(html: string, urls: ReadonlyMap<string, string>): st
 	}
 	for (const heading of Array.from(doc.querySelectorAll('h1, h4, h5, h6'))) {
 		const next = doc.createElement(heading.tagName.toLowerCase() === 'h1' ? 'h2' : 'h3');
-		next.innerHTML = heading.innerHTML;
+		next.append(...Array.from(heading.childNodes));
 		heading.replaceWith(next);
 	}
 	for (const image of Array.from(doc.querySelectorAll('img'))) {
@@ -80,7 +80,7 @@ export function toZhihuHtml(html: string, urls: ReadonlyMap<string, string>): st
 		image.removeAttribute('width'); image.removeAttribute('height'); image.removeAttribute('srcset');
 		if (!image.closest('figure')) { const figure = doc.createElement('figure'); image.replaceWith(figure); figure.append(image); }
 	}
-	for (const table of Array.from(doc.querySelectorAll('table'))) wrapTable(table as HTMLTableElement, doc);
+	for (const table of Array.from(doc.querySelectorAll('table'))) wrapTable(table, doc);
 	for (const node of Array.from(doc.body.querySelectorAll('*'))) {
 		node.removeAttribute('style'); node.removeAttribute('id');
 		node.removeAttribute('class');

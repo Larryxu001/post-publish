@@ -20,6 +20,7 @@ beforeEach(()=>{
   host.html="";host.files=[];host.embeds=[];host.resolve=()=>null;
   Object.defineProperty(HTMLElement.prototype,"createDiv",{configurable:true,value:function(){const e=document.createElement("div");this.append(e);return e;}});
   Object.defineProperty(HTMLElement.prototype,"setCssStyles",{configurable:true,value:function(styles:Record<string,string>){Object.assign(this.style,styles);}});
+  Object.defineProperty(HTMLElement.prototype,"setCssProps",{configurable:true,value:function(this:HTMLElement,props:Record<string,string>){for(const [k,v] of Object.entries(props))this.style.setProperty(k,v);}});
 });
 afterEach(()=>vi.restoreAllMocks());
 

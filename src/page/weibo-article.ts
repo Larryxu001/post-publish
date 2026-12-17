@@ -1,3 +1,4 @@
+import { text } from "../text";
 // Runs inside card.weibo.com (injected when Obsidian hands over a note). It uploads the pictures to Weibo's own picture API, then
 // creates and saves a headline-article draft. Nothing is published: the person opens the editor and presses 发布 themselves.
 // The endpoints follow Weibo's public editor AJAX calls; when they change, this file is the only place to update.
@@ -61,10 +62,10 @@ async function uploadPicture(picture: Picture): Promise<Uploaded | null> {
 	try {
 		const response = await fetch(url.toString(), { method: 'POST', body: blobOf(picture), credentials: 'include' });
 		if (!response.ok) return null;
-		const json = await response.json();
+		const json = await response.json() as { data?: { pics?: { pic_1?: { pid?: unknown; width?: unknown; height?: unknown } } } } | null;
 		const pic = json?.data?.pics?.pic_1;
 		if (!pic?.pid) return null;
-		return { pid: String(pic.pid), width: Number(pic.width) || 0, height: Number(pic.height) || 0 };
+		return { pid: text(pic.pid), width: Number(pic.width) || 0, height: Number(pic.height) || 0 };
 	} catch { return null; }
 }
 
@@ -112,7 +113,7 @@ async function rewriteHtml(html: string, pictures: Map<string, Picture>, cache: 
 	let textNode: Node | null;
 	while ((textNode = walker.nextNode())) {
 		const text = textNode.textContent || '';
-		if (/!\[\[|\!\[/.test(text)) {
+		if (/!\[\[|!\[/.test(text)) {
 			textNode.textContent = text.replace(/!\[\[[^\]]*\]\]/g, '').replace(/!\[[^\]]*\]\([^)]*\)/g, '');
 		}
 	}
@@ -173,7 +174,7 @@ function draftForm(message: RunMessage, content: string, cover: string, draftId:
 	return form;
 }
 
-const postJson = async (url: string, init: RequestInit): Promise<{ ok: boolean; json?: any }> => {
+const postJson = async (url: string, init: RequestInit): Promise<{ ok: boolean; json?: unknown }> => {
 	try {
 		const response = await fetch(url, { ...init, credentials: 'include' });
 		if (!response.ok) return { ok: false };
@@ -186,8 +187,8 @@ async function createDraft(endpoint: typeof ENDPOINTS[number], account: string):
 	url.searchParams.set('uid', account);
 	url.searchParams.set('_rid', String(Date.now()));
 	const result = await postJson(url.toString(), { method: 'POST' });
-	const id = result.ok ? result.json?.data?.id : null;
-	return id && /^[\w-]{1,80}$/.test(String(id)) ? String(id) : null;
+	const id = result.ok ? text((result.json as { data?: { id?: unknown } } | null | undefined)?.data?.id) : null;
+	return id && /^[\w-]{1,80}$/.test(id) ? id : null;
 }
 
 async function saveDraft(endpoint: typeof ENDPOINTS[number], message: RunMessage, content: string, cover: string, draftId: string, account: string): Promise<string | null> {
@@ -196,7 +197,7 @@ async function saveDraft(endpoint: typeof ENDPOINTS[number], message: RunMessage
 	url.searchParams.set('id', draftId);
 	url.searchParams.set('_rid', String(Date.now()));
 	const result = await postJson(url.toString(), { method: 'POST', body: draftForm(message, content, cover, draftId, account, endpoint.version) });
-	if (result.ok && result.json?.code === SUCCESS_CODE) return draftId;
+	if (result.ok && (result.json as { code?: unknown } | null | undefined)?.code === SUCCESS_CODE) return draftId;
 	return null;
 }
 

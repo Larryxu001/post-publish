@@ -23,7 +23,7 @@ export async function svgToPng(svg: string, width: number, height: number, backg
   const image = new Image();
   image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   await image.decode();
-  const canvas = document.createElement("canvas");
+  const canvas = createEl("canvas");
   canvas.width = Math.ceil(w * scale);
   canvas.height = Math.ceil(h * scale);
   const context = canvas.getContext("2d");
@@ -47,8 +47,8 @@ export async function mathToPng(tex: string, display: boolean, color = "#1a1a1a"
   try { mathml = mathJax.tex2mml(tex, { display }); } catch { return null; }
   if (/merror/.test(mathml)) return null;
 
-  const probe = document.body.createDiv();
-  probe.setCssStyles({ position: "fixed", left: "-10000px", top: "0", fontSize: "17px", color, fontFamily: MATH_FONT, lineHeight: "1.2" });
+  const probe = activeDocument.body.createDiv({ cls: "pp-math-probe" });
+  probe.setCssProps({ "--pp-math-color": color, "--pp-math-font": MATH_FONT });
   probe.replaceChildren(sanitizeHTMLToDom(mathml));
   const math = probe.querySelector("math");
   if (!math) { probe.remove(); return null; }

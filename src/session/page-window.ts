@@ -71,7 +71,7 @@ export function openPageWindow(title: string, visible = true): PageWindow {
     // A redirect during loading rejects with ERR_ABORTED although the page arrives; the readiness probe decides instead.
     load: async (url) => {
       try { await win.loadURL(url); }
-      catch (error) { if (!/ERR_ABORTED|\(-3\)/.test(String(error))) throw new Error(`网页打不开：${new URL(url).hostname}。请检查网络后重试`); }
+      catch (error) { if (!/ERR_ABORTED|\(-3\)/.test(String(error))) throw new Error(`网页打不开：${new URL(url).hostname}。请检查网络后重试`, { cause: error }); }
     },
     run: <T>(code: string) => win.webContents.executeJavaScript(code, true) as Promise<T>,
     show: () => { if (closed()) return; if (win.isMinimized()) win.restore(); win.show(); win.focus(); },

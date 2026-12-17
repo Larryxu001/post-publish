@@ -1,3 +1,4 @@
+import { text } from "./text";
 // Ported unchanged from qmblog lib/wechat-themes.ts (same author). Keep in sync when the blog changes.
 export interface WechatExportTheme {
   id: string
@@ -1482,7 +1483,7 @@ function normalizeThemeId(input: string, fallback = '') {
 }
 
 function normalizeSwatchColor(input: unknown) {
-  const color = String(input || '').trim()
+  const color = text(input).trim()
   return /^#[0-9a-f]{3}(?:[0-9a-f]{1})?(?:[0-9a-f]{2})?(?:[0-9a-f]{2})?$/i.test(color)
     ? color.toLowerCase()
     : ''
@@ -1507,11 +1508,11 @@ function normalizeTheme(input: unknown, fallbackId: string): WechatExportTheme |
   if (!input || typeof input !== 'object') return null
 
   const record = input as Record<string, unknown>
-  const id = normalizeThemeId(String(record.id || ''), fallbackId)
+  const id = normalizeThemeId(text(record.id), fallbackId)
   const builtinTheme = WECHAT_EXPORT_BUILTIN_THEMES.find(theme => theme.id === id)
-  const name = String(record.name || '').trim().slice(0, 48) || builtinTheme?.name || fallbackId
-  const description = String(record.description || '').trim().slice(0, 160) || builtinTheme?.description || ''
-  const css = String(record.css || '').trim() || builtinTheme?.css || ''
+  const name = text(record.name).trim().slice(0, 48) || builtinTheme?.name || fallbackId
+  const description = text(record.description).trim().slice(0, 160) || builtinTheme?.description || ''
+  const css = text(record.css).trim() || builtinTheme?.css || ''
   const swatches = normalizeThemeSwatches(record.swatches, builtinTheme?.swatches)
   const builtin = Boolean(builtinTheme)
 
@@ -1528,7 +1529,7 @@ function normalizeTheme(input: unknown, fallbackId: string): WechatExportTheme |
 }
 
 function parseStoredThemes(input: unknown) {
-  if (Array.isArray(input)) return input
+  if (Array.isArray(input)) return input as unknown[]
   if (input && typeof input === 'object' && Array.isArray((input as { themes?: unknown }).themes)) {
     return (input as { themes: unknown[] }).themes
   }
@@ -1537,7 +1538,7 @@ function parseStoredThemes(input: unknown) {
 
 function parseStoredDefaultThemeId(input: unknown) {
   if (!input || typeof input !== 'object') return ''
-  return String((input as { defaultThemeId?: unknown }).defaultThemeId || '')
+  return text((input as { defaultThemeId?: unknown }).defaultThemeId)
 }
 
 export function resolveWechatExportThemeConfig(rawConfig?: string | null): WechatExportThemeConfig {

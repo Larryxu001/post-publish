@@ -34,7 +34,7 @@ export class WechatRelayClient implements WechatTransport {
     let payload: { error?: unknown; code?: unknown } | null = null;
     try {
       const json: unknown = response.json;
-      if (json && typeof json === "object") payload = json as { error?: unknown; code?: unknown };
+      if (json && typeof json === "object") payload = json;
     } catch { /* A proxy can return an HTML error page; retain the HTTP diagnosis. */ }
     if (response.status < 200 || response.status >= 300) {
       const message = typeof payload?.error === "string" ? payload.error : `中转 HTTP ${response.status}`;

@@ -23,7 +23,7 @@ function wxError(payload: WxPayload, fallback: string): Error {
 }
 
 function payloadOf(response: { json: unknown }): WxPayload {
-  return response.json && typeof response.json === "object" ? response.json as WxPayload : {};
+  return response.json && typeof response.json === "object" ? response.json : {};
 }
 
 function multipart(name: string, type: string, data: ArrayBuffer): { body: ArrayBuffer; contentType: string } {

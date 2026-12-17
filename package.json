@@ -1,6 +1,6 @@
 {
   "name": "post-publish",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Publish notes with their pictures to WeChat, X, Zhihu, Xiaohongshu, Weibo, Toutiao, Juejin, Substack and Binance Square drafts.",
   "type": "module",
   "main": "main.js",
@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "check": "npm run typecheck && npm run test && npm run build",
-    "test:update-notes": "node scripts/test-update-notes.mjs"
+    "test:update-notes": "node scripts/test-update-notes.mjs",
+    "lint": "eslint src"
   },
   "keywords": [
     "obsidian",
@@ -19,11 +20,16 @@
   ],
   "license": "MIT",
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/node": "^24.10.0",
     "esbuild": "^0.25.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-obsidianmd": "^0.6.0",
+    "globals": "^17.15.0",
     "happy-dom": "21.0.4",
     "obsidian": "^1.13.0",
     "typescript": "^5.8.3",
+    "typescript-eslint": "^8.76.0",
     "vitest": "^4.0.0"
   },
   "dependencies": {

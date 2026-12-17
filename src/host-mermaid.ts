@@ -28,7 +28,7 @@ export function renderMermaidSvg(source: string, theme: "default" | "dark" | "ne
       return svg;
     } finally {
       // Mermaid leaves its scratch container behind when parsing fails.
-      for (const leftover of [document.getElementById(id), document.getElementById(`d${id}`)]) leftover?.remove();
+      for (const leftover of [activeDocument.getElementById(id), activeDocument.getElementById(`d${id}`)]) leftover?.remove();
     }
   });
   queue = task;

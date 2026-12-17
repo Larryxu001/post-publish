@@ -60,7 +60,7 @@ export async function readArticleImage(app: App, image: ArticleImage): Promise<{
     const raster = await svgToPng(svg.svg, svg.width, svg.height, "");
     return { data: await raster.blob.arrayBuffer(), type: "image/png", name: image.name.replace(/\.svg$/i, "") + ".png" };
   } catch (error) {
-    throw new Error(`无法转换图片「${image.name}」：${error instanceof Error ? error.message : String(error)}`);
+    throw new Error(`无法转换图片「${image.name}」：${error instanceof Error ? error.message : String(error)}`, { cause: error });
   }
 }
 

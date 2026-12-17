@@ -5,7 +5,7 @@ import { WechatTransportRouter } from "./transport-router";
 import { setName } from "./accessible-name";
 import { buildWechatHtml, resolveWechatTheme } from "./export-html";
 import { type DraftMeta, metaFromFrontmatter, preflight, publishDraft, recordDraft, resolveCover } from "./publisher";
-import { renderNoteForWechat, type ArticleImage, type RenderedNote } from "./render-note";
+import { renderNoteForWechat, type RenderedNote } from "./render-note";
 import { copyWechatHtml } from "./copy-html";
 import { WechatDirectClient } from "./direct-client";
 import { DirectIpHelp } from "./direct-ip-help";
@@ -429,7 +429,7 @@ export class WechatPublishModal extends Modal {
         try {
           await this.client.getDraft(meta.accountId, mediaId);
         } catch (error) {
-          throw new Error(`无法确认原草稿：${error instanceof Error ? error.message : String(error)}。可选择「另建一篇草稿」后重试。`);
+          throw new Error(`无法确认原草稿：${error instanceof Error ? error.message : String(error)}。可选择「另建一篇草稿」后重试。`, { cause: error });
         }
       }
       const result = await publishDraft({

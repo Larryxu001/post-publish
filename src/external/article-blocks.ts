@@ -3,7 +3,7 @@ import { ZHIHU_IMAGE_SCHEME } from "./schemes";
 const BLOCK = new Set(["p", "div", "section", "article", "ul", "ol", "blockquote", "pre", "table", "figure", "h1", "h2", "h3", "h4", "h5", "h6", "hr"]);
 const tag = (node: Node) => (node.nodeType === 1 ? (node as Element).tagName.toLowerCase() : "");
 const isBlock = (node: Node) => BLOCK.has(tag(node));
-const isBlank = (node: Node) => !node.textContent?.replace(/[\s ]/g, "") && !(node.nodeType === 1 && ((node as Element).matches("img,hr") || (node as Element).querySelector("img,hr")));
+const isBlank = (node: Node) => !node.textContent?.replace(/[\s\u00a0]/g, "") && !(node.nodeType === 1 && ((node as Element).matches("img,hr") || (node as Element).querySelector("img,hr")));
 
 /** Wrappers go, loose text becomes paragraphs, so the article is a flat list of real blocks. */
 function flatten(parent: Element, out: Element[]): void {
@@ -129,7 +129,7 @@ function inline(node: Node, marks: DocNode[]): DocNode[] {
   let next = marks;
   const href = name === "a" ? (node as Element).getAttribute("href") : null;
   if (href && /^https?:/i.test(href)) next = [...marks, { type: "link", attrs: { href } }];
-  else if (MARKS[name] && !marks.some((mark) => mark.type === MARKS[name])) next = [...marks, { type: MARKS[name]! }];
+  else if (MARKS[name] && !marks.some((mark) => mark.type === MARKS[name])) next = [...marks, { type: MARKS[name] }];
   return Array.from(node.childNodes).flatMap((child) => inline(child, next));
 }
 

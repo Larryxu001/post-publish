@@ -40,7 +40,7 @@ export function normalizeArticleStyle(raw: unknown): WechatArticleStyle {
 }
 
 export function normalizeNoteStyles(raw: unknown): Record<string, WechatArticleAppearance> {
-  const result: Record<string, WechatArticleAppearance> = Object.create(null);
+  const result: Record<string, WechatArticleAppearance> = Object.create(null) as Record<string, WechatArticleAppearance>;
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return result;
   for (const [path, value] of Object.entries(raw)) {
     if (!path.endsWith(".md") || !value || typeof value !== "object") continue;

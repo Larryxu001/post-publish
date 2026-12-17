@@ -114,7 +114,7 @@ export class ExternalPublishModal extends Modal {
     super(app);
     this.card = plugin.settings.external;
     const frontmatter = app.metadataCache.getFileCache(file)?.frontmatter ?? {};
-    const own = target === "xhs" ? frontmatter.xhs_title ?? frontmatter["小红书标题"] : undefined;
+    const own: unknown = target === "xhs" ? frontmatter.xhs_title ?? frontmatter["小红书标题"] : undefined;
     this.articleTitle = typeof own === "string" && own.trim() ? own.trim() : defaultPublishTitle(frontmatter, file.basename);
     const active = app.workspace.activeEditor;
     this.weiboSelection = active?.file?.path === file.path ? active.editor?.getSelection() ?? "" : "";

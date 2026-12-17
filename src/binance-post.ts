@@ -1,6 +1,7 @@
 import { requestUrl } from "obsidian";
 import type { BridgeStatus } from "./bridge/protocol";
 import type { PublishRun } from "./session/run";
+import { text } from "./text";
 
 /** Binance Square's official posting interface. It has no drafts: a successful `content/add` is public at once. */
 const UPLOAD_URL = "https://www.binance.com/bapi/composite/v2/public/pgc/openApi";
@@ -34,8 +35,8 @@ const pause = (ms: number) => new Promise<void>((resolve) => window.setTimeout(r
 function read(response: { status: number; text: string }): Record<string, unknown> {
   let answer: { code?: unknown; message?: unknown; data?: unknown };
   try { answer = JSON.parse(response.text) as typeof answer; } catch { throw new Error(`币安没有正常回应（${response.status}），可能是当前网络连不上币安`); }
-  const code = String(answer.code ?? "");
-  if (code !== "000000") throw new Error(ERRORS[code] ?? `币安返回错误 ${code}：${String(answer.message ?? "")}`);
+  const code = text(answer.code);
+  if (code !== "000000") throw new Error(ERRORS[code] ?? `币安返回错误 ${code}：${text(answer.message)}`);
   return (answer.data ?? {}) as Record<string, unknown>;
 }
 
@@ -59,7 +60,7 @@ async function upload(picture: BinancePicture, key: string, check: () => void, p
     check();
     const state = read(await send(`${UPLOAD_URL}/image/imageStatus`, key, { fileTicket }));
     if (state.status === 1 && typeof state.imageUrl === "string") return state.imageUrl;
-    if (state.status === 2) throw new Error(`币安没能处理图片「${picture.name}」：${String(state.failedReason ?? "")}`);
+    if (state.status === 2) throw new Error(`币安没能处理图片「${picture.name}」：${text(state.failedReason)}`);
     await pause(pollMs);
   }
   throw new Error(`币安处理图片「${picture.name}」超时，还没有发布`);
@@ -84,7 +85,7 @@ export function startBinancePost(post: BinancePost, key: string, say: (text: str
     if (response.status >= 500) return unsure;
     const result = read(response);
     const url = typeof result.shareLink === "string" && /^https:\/\//.test(result.shareLink) ? result.shareLink : undefined;
-    return { state: "done", url, remoteId: result.id ? String(result.id) : undefined, text: "已发布到币安广场。" };
+    return { state: "done", url, remoteId: text(result.id) || undefined, text: "已发布到币安广场。" };
   };
   return {
     cancel: () => { cancelled = true; },

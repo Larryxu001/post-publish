@@ -14,7 +14,7 @@ const owner = (target: PublishTargetId): PublishTargetId => (target === "weibo-a
 
 function all(store: LocalStore): Accounts {
   const saved = store.loadLocalStorage(KEY);
-  return saved && typeof saved === "object" ? saved as Accounts : {};
+  return saved && typeof saved === "object" ? saved : {};
 }
 
 export function savedAccount(store: LocalStore, target: PublishTargetId): Account | null { return all(store)[owner(target)] ?? null; }

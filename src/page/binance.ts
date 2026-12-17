@@ -158,7 +158,7 @@ export function saveFailure(): string | null {
   const label = Array.from(document.querySelectorAll<HTMLElement>("div, span, p")).find((node) => node.children.length === 0 && /保存失败|儲存失敗|failed to save|save failed/i.test(node.textContent ?? "") && visible(node));
   if (!label) return null;
   for (let parent: HTMLElement | null = label, i = 0; parent && i < 4; parent = parent.parentElement, i++) {
-    const reason = /\[\d{4,}\][^\n\[]{0,80}/.exec(parent.textContent ?? "");
+    const reason = /\[\d{4,}\][^\n[]{0,80}/.exec(parent.textContent ?? "");
     if (reason) return reason[0].trim();
   }
   return "";

@@ -36,8 +36,8 @@ function findComposer(): HTMLTextAreaElement | null {
 /** Writes into the composer the way a person would, so the page's own state (counter, topic parsing) updates. */
 function setComposerValue(composer: HTMLTextAreaElement, value: string): void {
 	composer.focus();
-	const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')?.set;
-	setter?.call(composer, value);
+	const descriptor = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value');
+	descriptor?.set?.call(composer, value);
 	composer.dispatchEvent(new Event('input', { bubbles: true }));
 	composer.dispatchEvent(new Event('change', { bubbles: true }));
 }

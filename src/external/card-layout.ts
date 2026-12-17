@@ -141,7 +141,7 @@ function toBlocks(doc: Document, fragment: ParentNode, pagination: CardPaginatio
   const blocks: Block[] = [];
   let pendingBreak = false;
   for (const child of Array.from(fragment.childNodes)) {
-    if (!(child instanceof (doc.defaultView as unknown as typeof globalThis).Element)) continue;
+    if (!(child.instanceOf((doc.defaultView as unknown as typeof globalThis).Element))) continue;
     const tag = child.tagName.toLowerCase();
     if (tag === "hr") { pendingBreak = true; continue; }
     const parts = expandLists(doc, child);
@@ -223,7 +223,7 @@ export async function rasterizeCard(doc: Document, card: HTMLElement, extraCss =
     const svg = new Blob([`<svg xmlns="http://www.w3.org/2000/svg" width="${CARD_WIDTH}" height="${CARD_HEIGHT}"><foreignObject width="100%" height="100%">`, markup, "</foreignObject></svg>"], { type: "image/svg+xml;charset=utf-8" });
     const source = await new Promise<string>((resolve, reject) => {
       const reader = new FileReader();
-      reader.onload = () => resolve(String(reader.result));
+      reader.onload = () => resolve(typeof reader.result === "string" ? reader.result : "");
       reader.onerror = () => reject(reader.error ?? new Error("读取卡片失败"));
       reader.readAsDataURL(svg);
     });

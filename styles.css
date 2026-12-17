@@ -404,12 +404,6 @@
 .pp-wechat-custom-swatch { flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--pp-chip-background, conic-gradient(#ff5f5f, #ffd24d, #5fd068, #4dc6ff, #7a6bff, #ff5fb0, #ff5f5f)); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .14); }
 .pp-wechat-custom-text { font-variant-numeric: tabular-nums; }
 .pp-wechat-custom-input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; cursor: pointer; }
-/* Hide note metadata only while this plugin owns the active view; no Home dependency. */
-body:has(.workspace-leaf.mod-active > .workspace-leaf-content:is(
-  [data-type="pp-wechat-preview"]
-)) .status-bar {
-  display: none;
-}
 .pp-wechat-preview-loading { padding: 48px 0; text-align: center; color: var(--text-muted); font-size: 13px; }
 
 .pp-wechat-export-stage { position: fixed; left: -99999px; top: 0; width: var(--pp-export-width); }
@@ -668,3 +662,7 @@ button.pp-update-notes-link:hover { background: var(--background-modifier-hover)
 .pp-weibo-image:is(:hover, :focus-within) .qp-zoom-corner, .qp-zoom-corner:focus-visible { opacity: 1; }
 .qp-zoom-corner svg { width: 14px; height: 14px; }
 @media (hover: none) { .pp-weibo-image .qp-zoom-corner { opacity: 1; } }
+
+/* Off-screen helpers used while rendering notes and formulas. */
+.pp-math-probe { position: fixed; left: -10000px; top: 0; font-size: 17px; line-height: 1.2; color: var(--pp-math-color); font-family: var(--pp-math-font); }
+.pp-offscreen-render { position: fixed; left: -20000px; top: 0; width: var(--pp-render-width); visibility: hidden; pointer-events: none; }

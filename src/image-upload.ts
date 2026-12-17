@@ -6,7 +6,7 @@ const MAX_RELAY_IMAGE_BYTES = 20 * 1024 * 1024;
 export async function jpegFromImage(data: ArrayBuffer, type: string, maxBytes: number): Promise<ArrayBuffer> {
   const bitmap = await createImageBitmap(new Blob([data], { type }));
   try {
-    const canvas = document.createElement("canvas");
+    const canvas = createEl("canvas");
     const pixelBudget = Math.min(4_000_000, maxBytes * 4);
     const initialScale = Math.min(1, Math.sqrt(pixelBudget / (bitmap.width * bitmap.height)), 8192 / Math.max(bitmap.width, bitmap.height));
     for (const factor of [1, 0.7, 0.49, 0.343]) {

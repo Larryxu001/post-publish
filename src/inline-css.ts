@@ -81,7 +81,7 @@ export function selectorSpecificity(selector: string): number {
 function readStyleRules(css: string, doc: Document): Array<{ selectorText: string; cssText: string }> {
   const rules: Array<{ selectorText: string; cssText: string }> = [];
   let sheet: CSSStyleSheet | null = null;
-  const view = doc.defaultView as (Window & typeof globalThis) | null;
+  const view = doc.defaultView;
   const Sheet = view?.CSSStyleSheet ?? (typeof CSSStyleSheet === "undefined" ? undefined : CSSStyleSheet);
   try {
     if (Sheet) {

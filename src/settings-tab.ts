@@ -56,7 +56,7 @@ export class PostPublishSettingTab extends PluginSettingTab {
     const header = containerEl.createDiv({ cls: "qp-header" });
     const identity = header.createDiv({ cls: "qp-identity" });
     setIcon(identity.createSpan({ attr: { "aria-hidden": "true" } }), "send");
-    new Setting(identity).setName("Post Publish").setHeading();
+    new Setting(identity).setName("发布设置").setHeading();
     const tabs = header.createDiv({ cls: "qp-tabs", attr: { role: "tablist" } });
     for (const [index, item] of SECTIONS.entries()) {
       const selected = this.section === item.id;

@@ -41,9 +41,9 @@ function clickImageTextTab(): boolean {
 }
 
 function setInputValue(input: HTMLInputElement, value: string): void {
-	const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set;
+	const descriptor = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
 	input.focus();
-	setter?.call(input, value);
+	descriptor?.set?.call(input, value);
 	input.dispatchEvent(new Event('input', { bubbles: true }));
 	input.dispatchEvent(new Event('change', { bubbles: true }));
 	input.blur();
@@ -67,8 +67,8 @@ function fillEditor(editor: HTMLElement, text: string): void {
 	// Some editor builds refuse execCommand; write paragraphs directly and let the editor pick the change up.
 	editor.textContent = '';
 	for (const line of lines) {
-		const paragraph = document.createElement('p');
-		if (line) paragraph.textContent = line; else paragraph.append(document.createElement('br'));
+		const paragraph = createEl('p');
+		if (line) paragraph.textContent = line; else paragraph.append(createEl('br'));
 		editor.append(paragraph);
 	}
 	editor.dispatchEvent(new Event('input', { bubbles: true }));

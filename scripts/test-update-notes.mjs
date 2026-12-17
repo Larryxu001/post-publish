@@ -20,7 +20,7 @@ class Modal {
 }
 const context = { module: { exports: {} }, require: name => { assert.equal(name, 'obsidian'); return { Modal, Plugin: class {}, Notice: class { constructor(text) { notices.push(text); } }, getLanguage: () => 'en', normalizePath: p => p, setIcon() {} }; },
   window: { setInterval: run => { const id = ++serial; timers.set(id, run); return id; }, clearInterval: id => timers.delete(id) },
-  document: { querySelector: () => blocked || dialogs.length ? {} : null }, console };
+  document: { querySelector: () => blocked || dialogs.length ? {} : null }, activeDocument: { querySelector: () => blocked || dialogs.length ? {} : null }, console };
 vm.runInNewContext(result.outputFiles[0].text, context);
 const { compareVersions, readPreferences, unseenEntries, UpdateNotes } = context.module.exports;
 assert.equal(compareVersions('1.10.0', '1.9.9'), 1);

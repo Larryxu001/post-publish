@@ -36,7 +36,7 @@ function queueFor(app: App): Queue {
     }
     // Respect setup dialogs, command palettes and another plugin's release notes.
     if (queue.active) return;
-    const index = document.querySelector('.modal-container') ? queue.jobs.findIndex(job => job.manual) : 0;
+    const index = activeDocument.querySelector('.modal-container') ? queue.jobs.findIndex(job => job.manual) : 0;
     if (index < 0) return;
     const job = queue.jobs.splice(index, 1)[0];
     if (job) { queue.active = job.id; job.run(); }

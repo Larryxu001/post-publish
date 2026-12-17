@@ -417,7 +417,7 @@ function getImageOnlyParagraphItems(paragraph: HTMLParagraphElement) {
   if (children.length === 0) return null
   if (!children.every(isImageGridItem)) return null
 
-  return children as HTMLElement[]
+  return children
 }
 
 function createWechatImageGridTable(doc: Document, items: HTMLElement[]) {

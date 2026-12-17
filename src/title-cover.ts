@@ -1,5 +1,5 @@
 import { contrastRatio } from "./themes";
-import type { WechatCoverFont, WechatCoverStyle } from "./types";
+import type { WechatCoverStyle } from "./types";
 
 export const COVER_WIDTH = 900;
 export const COVER_HEIGHT = 383;
@@ -136,7 +136,7 @@ export function drawTitleCover(context: CanvasRenderingContext2D, title: string,
 
 export async function renderTitleCover(title: string, style: WechatCoverStyle, beforeDraw?: () => Promise<unknown>, size: CoverSize = WECHAT_COVER_SIZE): Promise<ArrayBuffer> {
   await beforeDraw?.();
-  const canvas = document.createElement("canvas");
+  const canvas = createEl("canvas");
   canvas.width = size.width;
   canvas.height = size.height;
   const context = canvas.getContext("2d");

@@ -1,3 +1,4 @@
+import { text } from "./text";
 import { type App, type Component, getLinkpath, MarkdownRenderer, TFile } from "obsidian";
 import { cleanObsidianDom, replaceTokens } from "./obsidian-dom";
 import { prepareMarkdown } from "./markdown-prep";
@@ -44,15 +45,15 @@ export async function renderNoteForWechat(app: App, file: TFile, component: Comp
   const frontmatter: Record<string, unknown> = { ...(cache?.frontmatter ?? {}) };
   const fmTitle = [frontmatter.title, frontmatter["标题"]].find((value) => typeof value === "string" && value.trim());
   const firstHeading = /^\s*#\s+(.+?)\s*#*\s*$/m.exec(raw.replace(/^---[\s\S]*?\n---\s*\n/, ""))?.[1];
-  const title = String(fmTitle ?? firstHeading ?? file.basename).trim();
+  const title = (text(fmTitle) || firstHeading || text(file.basename)).trim();
   const prepared = prepareMarkdown(raw, title);
 
   const warnings: string[] = [];
   const imageErrors: string[] = [];
   const images: ArticleImage[] = [];
   const objectUrls: string[] = [];
-  const container = document.body.createDiv({ cls: "markdown-rendered pp-wechat-render" });
-  container.setCssStyles({ position: "fixed", left: "-20000px", top: "0", width: `${ARTICLE_WIDTH}px`, visibility: "hidden", pointerEvents: "none" });
+  const container = activeDocument.body.createDiv({ cls: "markdown-rendered pp-wechat-render pp-offscreen-render" });
+  container.setCssProps({ "--pp-render-width": `${ARTICLE_WIDTH}px` });
 
   try {
     await MarkdownRenderer.render(app, prepared.markdown, container, file.path, component);
@@ -109,7 +110,7 @@ export async function renderNoteForWechat(app: App, file: TFile, component: Comp
       images.push({ id, kind: "generated", name, blob: raster.blob });
       const url = URL.createObjectURL(raster.blob);
       objectUrls.push(url);
-      const img = document.createElement("img");
+      const img = createEl("img");
       img.setAttribute("src", url);
       img.setAttribute("alt", alt);
       img.setAttribute("data-qm-image", id);
@@ -127,7 +128,7 @@ export async function renderNoteForWechat(app: App, file: TFile, component: Comp
         mathNodes.set(item.token, addGenerated(raster, `formula-${mathNodes.size + 1}.png`, item.tex, !item.display));
       } else {
         warnings.push(`公式无法转换为图片，已保留源码：${item.tex.slice(0, 40)}`);
-        const code = document.createElement("code");
+        const code = createEl("code");
         code.textContent = item.tex;
         mathNodes.set(item.token, code);
       }
@@ -138,7 +139,7 @@ export async function renderNoteForWechat(app: App, file: TFile, component: Comp
         mermaidNodes.set(item.token, addGenerated(await mermaidToPng(item.source), `diagram-${index + 1}.png`, "Mermaid 图表", false));
       } catch (error) {
         warnings.push(`${error instanceof Error ? error.message : "Mermaid 图表渲染失败"}，已保留源码。`);
-        const pre = document.createElement("pre");
+        const pre = createEl("pre");
         const code = pre.createEl("code", { cls: "language-mermaid" });
         code.textContent = item.source;
         mermaidNodes.set(item.token, pre);

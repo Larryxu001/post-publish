@@ -114,8 +114,10 @@ export class ExternalPreview {
     by.createDiv({ cls: "avatar" });
     by.createSpan({ text: preview.author || "作者" });
     page.createDiv({ cls: "body" }).append(sanitizeHTMLToDom(html));
-    const style = createEl("style", { text: ARTICLE_CSS });
-    this.shadow.replaceChildren(style, page);
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(ARTICLE_CSS);
+    this.shadow.adoptedStyleSheets = [sheet];
+    this.shadow.replaceChildren(page);
     this.scroll.scrollTop = top;
   }
 

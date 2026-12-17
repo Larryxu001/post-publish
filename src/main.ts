@@ -1,6 +1,6 @@
 import { UpdateNotes } from './update-notes';
 import { UPDATE_ENTRIES } from './update-notes-release';
-import { Menu, type Modal, normalizePath, Notice, Platform, Plugin, TAbstractFile, TFile, addIcon } from "obsidian";
+import { Menu, type Modal, Notice, Platform, Plugin, TAbstractFile, TFile, addIcon } from "obsidian";
 import { DEFAULT_SETTINGS, normalizeSettings } from "./defaults";
 import { PostPublishSettingTab } from "./settings-tab";
 import type { PostPublishSettings, WechatArticleAppearance } from "./types";
