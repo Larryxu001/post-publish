@@ -1,0 +1,15 @@
+[Unit]
+Description=Post Publish WeChat relay
+After=network-online.target
+
+[Service]
+EnvironmentFile=/etc/media-publish-relay.env
+ExecStart=/usr/bin/node /opt/media-publish/relay.mjs
+Restart=always
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target
