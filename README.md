@@ -23,8 +23,6 @@ The plugin reads the note you publish and the pictures it links to, and sends th
 
 在 Obsidian 里把一篇笔记连同图片写进各平台的草稿，不用再逐张插图。
 
-> **测试版**：自动测试已通过，各平台还没有完成真实账号的完整验证。平台改版也可能让写入失效，遇到问题请提 [Issue](https://github.com/Larryxu001/post-publish/issues)。
-
 ## 支持的平台
 
 | 平台 | 方式 | 说明 |
@@ -64,10 +62,6 @@ The plugin reads the note you publish and the pictures it links to, and sends th
 微信只接受白名单内的固定 IP，所以请求要经过一台固定公网 IP 的服务器。插件默认使用公共中转，不用填令牌，把窗口里显示的 IP 加进公众号后台的 API 白名单即可。公共中转不限次数，但不保证一直可用。
 
 使用公共中转时，AppSecret 和文章会经过这台服务器，程序不保存它们。不放心的话可以换成自己的服务器，没有域名也可以，部署方法见 [server/README.md](server/README.md)。
-
-## 写作 skill
-
-[skills/obsidian-markdown-writer](skills/obsidian-markdown-writer) 可以让 Claude 把想法或初稿写成插件能直接识别的带图笔记，并检查图片、封面和字数。把整个文件夹复制到 `~/.claude/skills/` 即可使用。
 
 ## 隐私
 
