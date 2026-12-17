@@ -67,7 +67,7 @@ The plugin reads the note you publish and the pictures it links to, and sends th
 
 ## 写作 skill
 
-[skills/post-publish-writer](skills/post-publish-writer) 可以让 Claude 把想法或初稿写成插件能直接识别的带图笔记，并检查图片、封面和字数。把整个文件夹复制到 `~/.claude/skills/` 即可使用。
+[skills/obsidian-markdown-writer](skills/obsidian-markdown-writer) 可以让 Claude 把想法或初稿写成插件能直接识别的带图笔记，并检查图片、封面和字数。把整个文件夹复制到 `~/.claude/skills/` 即可使用。
 
 ## 隐私
 

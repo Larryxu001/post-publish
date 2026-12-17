@@ -1,5 +1,5 @@
 ---
-name: post-publish-writer
+name: obsidian-markdown-writer
 description: 把一个想法、提纲或初稿写成可以用 Obsidian 的 Post Publish 插件直接带图发布的笔记（公众号、X 文章、知乎、小红书、微博、今日头条、掘金、Substack、币安广场）。只要用户说"帮我润色这篇"、"根据这个想法写一篇"、"写成文章准备发布"、"整理成可以发到 X / 公众号的稿子"、"这篇插件识别不了 / 图片丢了"，或在自媒体选题库里写稿、改稿、配封面，就使用本 skill，即使没提到插件名。
 ---
 
