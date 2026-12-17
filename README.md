@@ -11,7 +11,7 @@ Post Publish sends an Obsidian note, pictures included, into the draft editors o
 
 ### Install
 
-Search for "Post Publish" in Settings → Community plugins, or download `main.js`, `manifest.json` and `styles.css` from [Releases](https://github.com/Larryxu001/post-publish/releases) into `.obsidian/plugins/post-publish/`.
+Search for "Post Publish" in Settings → Community plugins, or download `main.js`, `manifest.json` and `styles.css` from [Releases](https://github.com/Larryxu001/post-publish/releases) into `.obsidian/plugins/media-publish/`.
 
 ### Privacy
 
@@ -43,7 +43,7 @@ The plugin reads the note you publish and the pictures it links to, and sends th
 ## 安装
 
 1. 在 [Releases](https://github.com/Larryxu001/post-publish/releases) 下载 `main.js`、`manifest.json`、`styles.css`
-2. 放进知识库的 `.obsidian/plugins/post-publish/` 文件夹（没有就新建）
+2. 放进知识库的 `.obsidian/plugins/media-publish/` 文件夹（没有就新建）
 3. 重启 Obsidian，在「设置 → 第三方插件」里启用 Post Publish
 
 登录后写入的平台仅支持桌面版。

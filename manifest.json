@@ -1,7 +1,7 @@
 {
-  "id": "post-publish",
+  "id": "media-publish",
   "name": "Post Publish",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "minAppVersion": "1.11.4",
   "description": "Publish notes with their pictures to WeChat, X, Zhihu, Xiaohongshu, Weibo, Toutiao, Juejin, Substack and Binance Square drafts.",
   "author": "Larryxu001",
