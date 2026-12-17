@@ -1,5 +1,26 @@
 # Post Publish
 
+**English** · [中文](#中文说明)
+
+Post Publish sends an Obsidian note, pictures included, into the draft editors of WeChat Official Accounts, X Articles, Zhihu, Xiaohongshu, Weibo, Toutiao, Juejin, Substack and Binance Square. You sign in to each platform once inside Obsidian; the plugin then fills in the title, text and pictures, and you review and press Publish yourself. Several platforms can be sent in one go with batch publishing.
+
+- **Drafts only.** The plugin never publishes for you. The one exception is Binance Square short posts, which have no drafts: they go out only after you confirm a preview.
+- **WeChat** goes through the official API, either directly or through a relay server you run yourself (see `server/`).
+- **Desktop only.** Signing in happens in windows that need the desktop app.
+- Platforms change their editors; if a platform stops working, please open an [issue](https://github.com/Larryxu001/post-publish/issues).
+
+### Install
+
+Search for "Post Publish" in Settings → Community plugins, or download `main.js`, `manifest.json` and `styles.css` from [Releases](https://github.com/Larryxu001/post-publish/releases) into `.obsidian/plugins/post-publish/`.
+
+### Privacy
+
+The plugin reads the note you publish and the pictures it links to, and sends them only to the platforms you choose. Sign-ins stay in a separate browser profile on your computer. AppSecrets and tokens are kept in Obsidian's secret storage. There is no analytics.
+
+<a id="中文说明"></a>
+
+## 中文说明
+
 在 Obsidian 里把一篇笔记连同图片写进各平台的草稿，不用再逐张插图。
 
 > **测试版**：自动测试已通过，各平台还没有完成真实账号的完整验证。平台改版也可能让写入失效，遇到问题请提 [Issue](https://github.com/Larryxu001/post-publish/issues)。
@@ -8,10 +29,11 @@
 
 | 平台 | 方式 | 说明 |
 |---|---|---|
-| 公众号 | 官方接口，或复制图文后粘贴 | 接口方式默认走公共中转，也可以用自己的服务器 |
+| 公众号 | 官方接口，或复制图文后粘贴 | 接口方式需要自己的中转服务器（见 `server/`），或直连 |
 | X 文章 | 登录后在后台写入，写好自动在默认浏览器打开草稿，不用装扩展（插件里用邮箱或用户名登录，浏览器里登录同一个账号） | 需要 X Premium |
 | 知乎、小红书、微博 | 登录后写入 | |
 | 微博长文 | 登录后写入，或复制图文后粘贴 | |
+| 今日头条、掘金 | 登录后写入 | 封面、分类和标签在平台里发布时选 |
 | Substack | 登录后写入 | |
 | 币安文章（长文） | 登录后写入 | 实验功能 |
 | 币安短文 | 官方 API，需要自己的 API Key | 文字加最多 4 张图；没有草稿，预览确认后立刻公开 |
